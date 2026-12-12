@@ -30,7 +30,7 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: End-to-end tests (customer site, admin, roles, payments, receipts, alerts)
         run: python tests/run_all.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: dist, path: dist, retention-days: 7 }
   lighthouse:
     needs: verify
