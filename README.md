@@ -1,19 +1,43 @@
-# Restaurant website — installable app folder
+# Restaurant Platform — customer website + separate admin, deployed with GitHub Actions
 
-Upload this whole folder to a free host (Netlify Drop, Cloudflare Pages, GitHub Pages).
+Zero-dependency restaurant ordering system for phones, built and published automatically to **GitHub Pages**.
 
-- index.html        customer website (no admin link or admin code path shown to customers)
-- admin.html        SEPARATE owner admin site (host on its own private address; never link it from the customer site)
-- manifest.webmanifest / admin.webmanifest   app name, colours, icons — edit per restaurant
-- sw.js             offline support (change V to force an update)
-- icons/            app icons (replace with the restaurant's logo, same file names and sizes)
-- extras/assetlinks.template.json   fill in and host at /.well-known/assetlinks.json for the Play Store app
+| | URL (after deploy) |
+|---|---|
+| Customer app (CX) | `https://<user>.github.io/<repo>/` |
+| Merchant admin (MX) | `https://<user>.github.io/<repo>/admin` (separate page, Google sign-in only, `noindex`) |
 
-Privacy page for Play Console: https://YOURSITE/#privacy
-Full step-by-step guide: see the Play Store Launch & Selling Guide document.
+## Features
+- Amazon-style checkout: **Address → Payment (UPI: Paytm / Google Pay / PhonePe, or cash) → Confirm order** with full price breakdown
+- Customer accounts by mobile number, saved address, order history, live order tracking, PDF/receipt links on WhatsApp
+- Admin: live orders, POS, split payments (cash/UPI/card), roles (Owner/Manager/Staff/Accountant), activity log, reports, menu & offers
+- **Alerts:** MX popup + ringtone + spoken customer name/order for each new order; CX popup + ringtone + voice on every status change; choose ringtones in Settings
+- GST on/off, CGST/SGST, installable PWA (Play Store via PWABuilder)
 
-## Admin security & roles (admin.html)
-- Roles: Owner, Manager, Staff, Accountant (Team tab). Staff sign in with their own PIN; Owner PIN is set in Settings.
-- Optional Google sign-in: Team tab -> owner Google email + OAuth Web client ID. Add the admin domain to Firebase Authorized domains and to the OAuth client's JavaScript origins. Then paste the refreshed rules (Cloud tab).
-- Activity log (Activity tab), auto-logout on inactivity, 5-wrong-PIN lockout, split/cash/UPI/card payment records (Payments tab).
-- Roles control the admin screens; real data protection is the Firebase rules, which allow only the owner + listed team emails to write.
+## DevOps pipeline
+```
+ phone/PC edit ──► GitHub (main) ──► Actions: build ► validate ► e2e tests ► deploy ► health-check ──► Pages
+                    PR / branch ────► Actions: build ► validate ► e2e tests (+ Lighthouse)
+```
+| File | Purpose |
+|---|---|
+| `src/` | App source (single HTML app, service worker, manifests, icons) |
+| `config/restaurant.json` | **Your restaurant's data** (menu, settings, Firebase, Google login) — config as code |
+| `scripts/build.mjs` | Bakes config into `dist/` (customer + admin), stamps cache version, strips secrets |
+| `scripts/check.mjs` | Fails the build on syntax errors, leaked admin secrets, missing assets |
+| `tests/` | End-to-end tests (Playwright + mock Firebase) |
+| `.github/workflows/` | `ci.yml`, `deploy.yml`, `release.yml` |
+| `Dockerfile`, `deploy/nginx.conf` | Optional hardened nginx container (security headers) |
+
+## Quick start (laptop)
+```bash
+node scripts/build.mjs && node scripts/check.mjs     # build + validate
+node scripts/serve.mjs 8080                          # http://localhost:8080  (admin: /admin)
+pip install playwright && playwright install chromium && python3 tests/run_all.py
+```
+Demo build (no `config/restaurant.json`) allows PIN `2468` on the admin; **production builds require Google sign-in** (see docs/SECURITY.md).
+
+## Do everything from a phone
+Read **[docs/MOBILE-GITHUB-GUIDE.md](docs/MOBILE-GITHUB-GUIDE.md)**.
+
+Other docs: [ARCHITECTURE](docs/ARCHITECTURE.md) · [SECURITY](docs/SECURITY.md) · [RUNBOOK](docs/RUNBOOK.md)

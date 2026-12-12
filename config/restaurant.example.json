@@ -1,0 +1,284 @@
+{
+ "ver": 1,
+ "staff": [],
+ "s": {
+  "name": "Your Restaurant Name",
+  "logo": "🍴",
+  "tag": "FRESH • TASTY • AFFORDABLE",
+  "hero": "Cravings, sorted.",
+  "sub": "Made fresh, served with love. Order for delivery, pickup or dine-in.",
+  "wa": "919999999999",
+  "upi": "yourname@upi",
+  "phone": "",
+  "addr": "",
+  "gstin": "",
+  "setupDone": false,
+  "siteUrl": "https://YOURUSER.github.io/YOUR-REPO/",
+  "ownerEmail": "owner@example.com",
+  "gcid": "1234567890-abc.apps.googleusercontent.com",
+  "gOnly": true,
+  "idleMin": 30,
+  "mxTone": "Bell",
+  "cxTone": "Chime",
+  "vol": 0.8,
+  "mxVoice": true,
+  "mxLoop": true,
+  "fssai": "",
+  "notice": "",
+  "open": true,
+  "from": "10:00",
+  "to": "23:00",
+  "gst": 5,
+  "gstIncl": true,
+  "fee": 25,
+  "free": 499,
+  "min": 0,
+  "delivery": true,
+  "pickup": true,
+  "dine": true,
+  "cod": true,
+  "upiOn": true,
+  "tables": 10,
+  "color": "#f97316",
+  "dbUrl": "https://YOUR-PROJECT-default-rtdb.REGION.firebasedatabase.app",
+  "apiKey": "YOUR_FIREBASE_WEB_API_KEY",
+  "cx": true,
+  "gstOn": true,
+  "rcptSeq": 0,
+  "offDay": "",
+  "res": true,
+  "maps": true,
+  "insta": "",
+  "fb": "",
+  "yt": "",
+  "story": "Welcome to Sajid Food Corner — a neighbourhood kitchen serving freshly prepared burgers, pizzas, biryani, rolls and more.\n\nEdit this story in Admin → Website to tell your own.",
+  "usp": "Freshly prepared to order\nVeg & non-veg options\nDelivery, pickup & dine-in\nPay by UPI or cash",
+  "privacy": "Privacy Policy — {name}\n\nWhat we collect: your name, mobile number, delivery address and order details when you place an order, book a table or send us a message.\n\nHow we use it: only to prepare and deliver your order, confirm bookings and reply to you. We do not sell your data.\n\nStorage: your details are stored in your browser and, if online ordering is enabled, in the restaurant's order system. Ask us to delete your details at any time by calling or messaging the restaurant.",
+  "terms": "Terms & Refund Policy — {name}\n\n1. An order is confirmed only when the restaurant accepts it.\n2. Prices and taxes are as shown at checkout. Delivery fees and offers may change.\n3. Cancellation is possible before preparation starts — contact us immediately.\n4. If an item is wrong, missing or unsatisfactory, tell us right away; we will replace it or refund at our discretion.\n5. UPI payments are made directly to the restaurant; keep your payment reference.\n6. Table bookings are held for 15 minutes after the booked time."
+ },
+ "menu": [
+  {
+   "vars": [],
+   "id": 1,
+   "name": "Veg Burger",
+   "cat": "Burgers",
+   "price": 99,
+   "veg": true,
+   "emoji": "🍔",
+   "desc": "Crispy veg patty, fresh veggies & house sauce"
+  },
+  {
+   "vars": [],
+   "id": 2,
+   "name": "Cheese Burger",
+   "cat": "Burgers",
+   "price": 129,
+   "veg": true,
+   "emoji": "🍔",
+   "desc": "Classic burger loaded with cheese"
+  },
+  {
+   "vars": [],
+   "id": 3,
+   "name": "Chicken Burger",
+   "cat": "Burgers",
+   "price": 149,
+   "veg": false,
+   "emoji": "🍔",
+   "desc": "Juicy chicken patty with creamy mayo",
+   "best": true
+  },
+  {
+   "vars": [
+    {
+     "n": "Regular",
+     "p": 79
+    },
+    {
+     "n": "Large",
+     "p": 119
+    }
+   ],
+   "id": 4,
+   "name": "French Fries",
+   "cat": "Sides",
+   "price": 79,
+   "veg": true,
+   "emoji": "🍟",
+   "desc": "Golden, crispy fries"
+  },
+  {
+   "vars": [
+    {
+     "n": "Small",
+     "p": 149
+    },
+    {
+     "n": "Medium",
+     "p": 249
+    },
+    {
+     "n": "Large",
+     "p": 349
+    }
+   ],
+   "id": 5,
+   "name": "Veg Pizza",
+   "cat": "Pizza",
+   "price": 149,
+   "veg": true,
+   "emoji": "🍕",
+   "desc": "Cheesy pizza with fresh vegetables",
+   "best": true
+  },
+  {
+   "vars": [
+    {
+     "n": "Small",
+     "p": 189
+    },
+    {
+     "n": "Medium",
+     "p": 299
+    },
+    {
+     "n": "Large",
+     "p": 399
+    }
+   ],
+   "id": 6,
+   "name": "Chicken Pizza",
+   "cat": "Pizza",
+   "price": 189,
+   "veg": false,
+   "emoji": "🍕",
+   "desc": "Chicken, cheese and flavourful toppings"
+  },
+  {
+   "vars": [
+    {
+     "n": "Half",
+     "p": 119
+    },
+    {
+     "n": "Full",
+     "p": 189
+    }
+   ],
+   "id": 7,
+   "name": "Chicken Biryani",
+   "cat": "Meals",
+   "price": 119,
+   "veg": false,
+   "emoji": "🍛",
+   "desc": "Aromatic biryani served with raita",
+   "best": true
+  },
+  {
+   "vars": [],
+   "id": 8,
+   "name": "Veg Biryani",
+   "cat": "Meals",
+   "price": 149,
+   "veg": true,
+   "emoji": "🍛",
+   "desc": "Fragrant rice with vegetables & spices"
+  },
+  {
+   "vars": [],
+   "id": 9,
+   "name": "Paneer Roll",
+   "cat": "Snacks",
+   "price": 119,
+   "veg": true,
+   "emoji": "🌯",
+   "desc": "Paneer, onions and spicy chutney"
+  },
+  {
+   "vars": [],
+   "id": 10,
+   "name": "Egg Roll",
+   "cat": "Snacks",
+   "price": 89,
+   "veg": false,
+   "emoji": "🌯",
+   "desc": "Egg, onions and green chutney"
+  },
+  {
+   "vars": [],
+   "id": 11,
+   "name": "Veg Sandwich",
+   "cat": "Snacks",
+   "price": 89,
+   "veg": true,
+   "emoji": "🥪",
+   "desc": "Toasted sandwich with fresh filling"
+  },
+  {
+   "vars": [],
+   "id": 12,
+   "name": "Cold Drink",
+   "cat": "Drinks",
+   "price": 49,
+   "veg": true,
+   "emoji": "🥤",
+   "desc": "Chilled refreshing drink"
+  },
+  {
+   "vars": [],
+   "id": 13,
+   "name": "Chocolate Shake",
+   "cat": "Drinks",
+   "price": 99,
+   "veg": true,
+   "emoji": "🥤",
+   "desc": "Thick creamy chocolate shake"
+  },
+  {
+   "vars": [],
+   "id": 14,
+   "name": "Gulab Jamun",
+   "cat": "Desserts",
+   "price": 59,
+   "veg": true,
+   "emoji": "🍮",
+   "desc": "Warm, soft & syrupy (2 pcs)"
+  }
+ ],
+ "coupons": [
+  {
+   "code": "WELCOME10",
+   "type": "pct",
+   "val": 10,
+   "min": 199,
+   "on": true
+  },
+  {
+   "code": "FLAT50",
+   "type": "flat",
+   "val": 50,
+   "min": 399,
+   "on": true
+  }
+ ],
+ "reviews": [],
+ "gallery": [],
+ "faq": [
+  {
+   "q": "How do I place an order?",
+   "a": "Add dishes to your cart, enter your details and tap Place order. Then send the order on WhatsApp to confirm it."
+  },
+  {
+   "q": "Which payment methods do you accept?",
+   "a": "Cash and UPI. For UPI, your UPI app opens with the amount already filled in."
+  },
+  {
+   "q": "Can I order for a later time?",
+   "a": "Yes — choose a preferred time in the checkout form."
+  },
+  {
+   "q": "Do you take table bookings?",
+   "a": "Yes, use the Reserve a table form on this page. Your booking is confirmed when we reply."
+  }
+ ]
+}
