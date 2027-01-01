@@ -1,5 +1,5 @@
 # Production image: build static site, serve with hardened nginx.   docker build -t restaurant-site .
-FROM node:20-alpine AS build
+FROM node:26-alpine AS build
 WORKDIR /app
 COPY package.json ./
 COPY scripts ./scripts
